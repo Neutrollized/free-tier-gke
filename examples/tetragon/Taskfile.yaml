@@ -5,7 +5,7 @@ version: '3'
 vars:
   NAMESPACE: kube-system
   RELEASE_NAME: tetragon
-  VERSION: 1.4.1
+  VERSION: 1.7.1
 
 tasks:
   default:

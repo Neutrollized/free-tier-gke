@@ -5,6 +5,10 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
 
+## [0.29.2] - 2026-11-04
+### Changed
+- `examples/tetragon` Tetragon version from `1.4.1` to `1.7.1` to patch [gRPC vulnerability](https://cilium.io/blog/2026/10/28/tetragon-grpc/)
+
 ## [0.29.1] - 2026-10-19
 ### Fixed
 - Issue where deployment would fail if default Compute Engine service account was disabled in GCP project as it's still used for the default node pool unless a custom service account is specified
