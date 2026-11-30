@@ -5,6 +5,16 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
 
+## [0.30.0] - 2026-11-30
+### Added
+- Variable, `enable_tpu_pool` (default: `false`) whether to enable TPU node pool
+- Variable, `tpu_machine_type` (default: `ct5lp-hightpu-1t`)
+- Variable, `tpu_spot` (default: `false`) whether to enable Spot VMs for the TPU node. Should not be used for small TPU machine types
+- Variable, `tpu_topology` (default: `1x1`) to set TPU topology (1x1, 2x2, 2x4, etc.)
+- `examples/tpu` with documentation for deploying TPU on GKE
+### Fixed
+- Updated `google_container_cluster` lifecycle config so to not trigger cluster recreation due to changes from **v0.29.1**
+
 ## [0.29.2] - 2026-11-04
 ### Changed
 - `examples/tetragon` Tetragon version from `1.4.1` to `1.7.1` to patch [gRPC vulnerability](https://cilium.io/blog/2026/10/28/tetragon-grpc/)

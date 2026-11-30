@@ -56,6 +56,13 @@ workload_metadata_enabled = true
 #]
 
 
+# for tpu
+enable_tpu_pool  = true
+tpu_spot         = false
+tpu_machine_type = "ct5lp-hightpu-1t" # for tpu v5e
+#tpu_machine_type = "ct6e-standard-1t" # for tpu v6e
+
+
 # private GKE cluster settings
 enable_dns_endpoint            = true
 enable_private_endpoint        = true

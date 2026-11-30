@@ -220,6 +220,8 @@ resource "google_container_cluster" "standard" {
   lifecycle {
     ignore_changes = [
       dns_config,
+      initial_node_count,
+      node_config,
     ]
   }
 }
@@ -318,6 +320,90 @@ resource "google_container_node_pool" "primary" {
       error_message = "Variables 'preemptible' and 'spot' cannot both be true"
     }
     ignore_changes = [
+      node_config[0].resource_labels,
+    ]
+  }
+}
+
+
+#----------------------------------
+# TPU Node Pool
+#----------------------------------
+locals {
+  # Supported zones for TPU v5e (ct5lp-*)
+  tpu_v5e_zones = [
+    "europe-west4-b",
+    "us-central1-a",
+    "us-south1-a",
+    "us-west1-c",
+    "us-west4-a",
+  ]
+
+  tpu_v6e_zones = [
+    "asia-northeast1-b",
+    "europe-west4-a",
+    "southamerica-west1-a",
+    "us-central1-b",
+    "us-east1-d",
+    "us-east5-a",
+    "us-east5-b",
+  ]
+}
+
+resource "google_container_node_pool" "tpu_pool" {
+  count    = var.enable_tpu_pool ? 1 : 0
+  name     = "tpu-pool"
+  location = var.regional ? var.region : var.zone
+  cluster  = google_container_cluster.standard.id
+
+  # Start at 0 nodes and let Cluster Autoscaler spin up the TPU when a Pod requests google.com/tpu
+  initial_node_count = 0
+
+  autoscaling {
+    min_node_count  = 0
+    max_node_count  = 1
+    location_policy = "ANY"
+  }
+
+  # Note: required for Cloud TPU slice node pools
+  # but not needed for single-host TPU machine types (1t, 4t, 8t)
+  #placement_policy {
+  #  type         = "COMPACT"
+  #    tpu_topology = var.tpu_topology
+  #}
+
+  management {
+    auto_repair  = true
+    auto_upgrade = var.auto_upgrade
+  }
+
+  node_config {
+    machine_type = var.tpu_machine_type
+    spot         = var.tpu_spot
+    disk_type    = "pd-ssd" # "hyperdisk-balanced" for v6e
+    disk_size_gb = 100
+
+    # Inherit the least-privilege service account and Workload Identity setup from your repo
+    service_account = google_service_account.gke_sa.email
+    oauth_scopes    = ["https://www.googleapis.com/auth/cloud-platform"]
+
+    workload_metadata_config {
+      mode = "GKE_METADATA"
+    }
+
+    shielded_instance_config {
+      enable_secure_boot          = var.shielded_vm_enable_secure_boot
+      enable_integrity_monitoring = var.shielded_vm_enable_integrity_monitoring
+    }
+  }
+
+  lifecycle {
+    precondition {
+      condition     = !var.enable_tpu_pool || contains(local.tpu_v5e_zones, var.zone)
+      error_message = "TPU v5e (ct5lp-*) is not available in ${var.zone}. Choose one of: ${join(", ", local.tpu_v5e_zones)}, or set enable_tpu_pool = false."
+    }
+    ignore_changes = [
+      initial_node_count,
       node_config[0].resource_labels,
     ]
   }

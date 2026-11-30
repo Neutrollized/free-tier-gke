@@ -471,3 +471,32 @@ variable "workload_metadata_enabled" {
   type        = bool
   default     = true
 }
+
+
+#-----------------------
+# TPU workloads
+#-----------------------
+variable "enable_tpu_pool" {
+  description = "Whether to provision the TPU node pool"
+  type        = bool
+  default     = false
+}
+
+variable "tpu_machine_type" {
+  description = "TPU machine type"
+  type        = string
+  default     = "ct5lp-hightpu-1t"
+}
+
+variable "tpu_spot" {
+  description = "Use Spot VMs for the TPU node pool to reduce cost"
+  type        = bool
+  default     = false
+}
+
+# not used for single-host machines
+variable "tpu_topology" {
+  description = "Physical topology of the TPU slice"
+  type        = string
+  default     = "1x1"
+}
