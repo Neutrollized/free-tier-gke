@@ -60,24 +60,24 @@ curl --noproxy '*' http://localhost:8000/v1/chat/completions \
 ## Troubleshooting
 Here were some common errors that I ran into, what they mean, and the workaround/solution to them.
 
-1. Error:
+1. **Error**:
 ```console
 Error: Error waiting for creating GKE cluster: TPU: Not all instances running in IGM after 35m4.988266378s. Expected 2, running 1, transitioning 1. Current errors: [GCE_STOCKOUT]: 1 nodes cannot be created due to lack of capacity. The missing nodes will be created asynchronously once capacity is available. You can either wait for the nodes to be up, or delete the node pool and try re-creating it again later.
 ```
-- Cause: GCP resource availability issue
-- Solution: Choose a different region/zone that's not as busy
+- **Cause**: GCP resource availability issue
+- **Solution**: Choose a different region/zone that's not as busy
 
 
-2. Error:
+2. **Error**:
 ```console
 Cannot access gated repo for url https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct/resolve/0cb88a4f764b7a12671c53f0838cd831a0843b95/config.json.
 Access to model meta-llama/Llama-3.2-3B-Instruct is restricted and you are not in the authorized list. Visit https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct to ask for access.
 ```
-- Cause: HuggingFace model access permissions (often it's a license approval thing)
-- Solution: Choose a different model that's not gated (models under Apache 2.0/MIT licenses, such as Gemma)
+- **Cause**: HuggingFace model access permissions (often it's a license approval thing)
+- **Solution**: Choose a different model that's not gated (models under Apache 2.0/MIT licenses, such as Gemma)
 
 
-3. Error:
+3. **Error**:
 ```console
 ...
 ...
@@ -108,5 +108,5 @@ Traceback (most recent call last):
 ...
 RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}
 ```
-Cause: Model is too large for the TPU memory
-Solution: Choose a model with a smaller memory footprint
+- **Cause**: Model is too large for the TPU memory
+- **Solution**: Choose a model with a smaller memory footprint
