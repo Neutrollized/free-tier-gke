@@ -1,0 +1,79 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vllm-torchtpu-server
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: vllm-torchtpu
+  template:
+    metadata:
+      labels:
+        app: vllm-torchtpu
+    spec:
+      nodeSelector:
+        cloud.google.com/gke-tpu-accelerator: tpu-v5-lite-podslice
+        #cloud.google.com/gke-tpu-accelerator: tpu-v6e-slice
+        cloud.google.com/gke-tpu-topology: 1x1
+      containers:
+        - name: vllm-torchtpu
+          image: vllm/vllm-torchtpu:latest
+          command: ["vllm", "serve"]
+          args:
+            - google/gemma-4-E2B-it
+            - --tensor-parallel-size=1
+            - --max-model-len=4096
+            - --port=8000
+          env:
+            - name: HF_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: hf-secret
+                  key: hf_api_token
+            # Persists TorchDynamo / XLA compiled artifacts across restarts
+            - name: VLLM_XLA_CACHE_PATH
+              value: /cache/xla
+            - name: VLLM_CACHE_ROOT
+              value: /cache/vllm
+          ports:
+            - containerPort: 8000
+              name: http
+          resources:
+            requests:
+              google.com/tpu: "1"
+            limits:
+              google.com/tpu: "1"
+          volumeMounts:
+            # Required for vLLM / torch_tpu shared-memory IPC
+            - name: dshm
+              mountPath: /dev/shm
+            - name: cache-volume
+              mountPath: /cache
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            # Initial torch.compile(backend="tpu") graph compilation takes ~2-4 mins
+            initialDelaySeconds: 180
+            periodSeconds: 10
+      volumes:
+        - name: dshm
+          emptyDir:
+            medium: Memory
+        - name: cache-volume
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: vllm-torchtpu-service
+spec:
+  type: ClusterIP
+  selector:
+    app: vllm-torchtpu
+  ports:
+    - name: http
+      port: 8000
+      targetPort: 8000
+
