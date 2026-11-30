@@ -58,7 +58,7 @@ curl --noproxy '*' http://localhost:8000/v1/chat/completions \
 
 
 ## Troubleshooting
-- Error:
+1. Error:
 ```console
 Error: Error waiting for creating GKE cluster: TPU: Not all instances running in IGM after 35m4.988266378s. Expected 2, running 1, transitioning 1. Current errors: [GCE_STOCKOUT]: 1 nodes cannot be created due to lack of capacity. The missing nodes will be created asynchronously once capacity is available. You can either wait for the nodes to be up, or delete the node pool and try re-creating it again later.
 ```
@@ -66,7 +66,7 @@ Error: Error waiting for creating GKE cluster: TPU: Not all instances running in
 - Solution: Choose a different region/zone that's not as busy
 
 
-- Error:
+2. Error:
 ```console
 Cannot access gated repo for url https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct/resolve/0cb88a4f764b7a12671c53f0838cd831a0843b95/config.json.
 Access to model meta-llama/Llama-3.2-3B-Instruct is restricted and you are not in the authorized list. Visit https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct to ask for access.
@@ -75,7 +75,7 @@ Access to model meta-llama/Llama-3.2-3B-Instruct is restricted and you are not i
 - Solution: Choose a different model that's not gated (models under Apache 2.0/MIT licenses, such as Gemma)
 
 
-- Error:
+3. Error:
 ```console
 ...
 ...
