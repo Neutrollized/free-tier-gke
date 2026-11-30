@@ -58,6 +58,8 @@ curl --noproxy '*' http://localhost:8000/v1/chat/completions \
 
 
 ## Troubleshooting
+Here were some common errors that I ran into, what they mean, and the workaround/solution to them.
+
 1. Error:
 ```console
 Error: Error waiting for creating GKE cluster: TPU: Not all instances running in IGM after 35m4.988266378s. Expected 2, running 1, transitioning 1. Current errors: [GCE_STOCKOUT]: 1 nodes cannot be created due to lack of capacity. The missing nodes will be created asynchronously once capacity is available. You can either wait for the nodes to be up, or delete the node pool and try re-creating it again later.
